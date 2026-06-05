@@ -1,0 +1,46 @@
+# Quartus II Settings File
+# Project: rtl_uart
+# Device: Cyclone II EP2C5F256C8
+
+# Device settings
+set_global_assignment -name DEVICE EP2C5F256C8
+set_global_assignment -name DEVICE_FILTER_PACKAGE FBGA
+set_global_assignment -name DEVICE_FILTER_PIN_COUNT 256
+set_global_assignment -name FAMILY "Cyclone II"
+set_global_assignment -name GENERATE_RBF_FILE ON
+
+# Optimization
+set_global_assignment -name OPTIMIZATION_TECHNIQUE SPEED
+set_global_assignment -name SYNTH_GATED_CLOCK_CONVERSION OFF
+set_global_assignment -name ALLOW_POWER_UP_DONT_CARE OFF
+
+# Verilog files
+set_global_assignment -name VERILOG_FILE rtl/uart_top.v
+set_global_assignment -name VERILOG_FILE rtl/uart_tx.v
+set_global_assignment -name VERILOG_FILE rtl/uart_rx.v
+set_global_assignment -name VERILOG_FILE rtl/baud_rate_generator.v
+
+# Top level module
+set_global_assignment -name TOP_LEVEL_ENTITY uart_top
+
+# Pin assignments
+set_location_assignment PIN_J16 -to clk_50m
+set_location_assignment PIN_H13 -to rx
+set_location_assignment PIN_F15 -to tx
+set_location_assignment PIN_E16 -to reset_n
+
+# Voltage standards
+set_instance_assignment -name IO_STANDARD "LVCMOS33" -to clk_50m
+set_instance_assignment -name IO_STANDARD "LVCMOS33" -to rx
+set_instance_assignment -name IO_STANDARD "LVCMOS33" -to tx
+set_instance_assignment -name IO_STANDARD "LVCMOS33" -to reset_n
+
+# Fitter settings
+set_global_assignment -name PLACEMENT_EFFORT_MULTIPLIER 4.0
+set_global_assignment -name ROUTER_TIMING_OPTIMIZATION_LEVEL MAXIMUM
+set_global_assignment -name CRC_ERROR_CHECKING ON
+set_global_assignment -name ENABLE_BOOT_SEL_PIN OFF
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+
+# Output file assignments
+set_global_assignment -name GENERATE_SVF_FILE ON

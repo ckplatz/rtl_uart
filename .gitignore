@@ -1,6 +1,6 @@
 # Quartus II project files and artifacts
-*.qpf
-*.qsf
+#*.qpf
+#*.qsf
 quartus_project/
 db/
 incremental_db/

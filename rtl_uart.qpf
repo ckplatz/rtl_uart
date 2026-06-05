@@ -1,0 +1,4 @@
+# Quartus II Project File
+# RTL UART for Cyclone II FPGA (EP2C5F256C8)
+
+PROJECT_REVISION = "rtl_uart"
