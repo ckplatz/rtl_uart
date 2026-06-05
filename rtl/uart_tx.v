@@ -31,7 +31,7 @@ module uart_tx (
         if (!reset) begin
             state <= IDLE;
             tx_out <= 1'b1;
-            tx_ready <= 1'b1;
+            //tx_ready <= 1'b1;
             bit_count <= 4'd0;
             sample_count <= 4'd0;
             shift_reg <= 8'd0;
