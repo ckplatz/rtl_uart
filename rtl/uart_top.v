@@ -14,7 +14,7 @@
 
 module uart_top (
     input clk_50m,      // 50MHz clock at J16
-    input reset_n,      // Active low reset
+    input reset_n,      // Active low reset at E16
     input rx,           // UART Rx at H13
     output tx,          // UART Tx at F15
     
@@ -22,15 +22,18 @@ module uart_top (
     output [7:0] rx_data_out,      // Data read from Rx FIFO
     output rx_valid,               // Data available in Rx FIFO (not empty)
     output rx_full,                // Rx FIFO is full
-    input rx_read_en,              // Read enable for Rx FIFO
+    input rx_read_en,              // Read enable for Rx FIFO (external)
     output [3:0] rx_fifo_count,    // Number of bytes in Rx FIFO
     
     // Tx FIFO Interface
-    input [7:0] tx_data_in,        // Data write to Tx FIFO
-    input tx_write_en,             // Write enable for Tx FIFO
+    input [7:0] tx_data_in,        // Data write to Tx FIFO (external)
+    input tx_write_en,             // Write enable for Tx FIFO (external)
     output tx_ready,               // Tx FIFO is not full
     output tx_full,                // Tx FIFO is full
-    output [3:0] tx_fifo_count     // Number of bytes in Tx FIFO
+    output [3:0] tx_fifo_count,    // Number of bytes in Tx FIFO
+    
+    // Loopback Control
+    input loopback_en              // Enable internal Rx-to-Tx loopback at D16
 );
 
     // Generate baud clock
@@ -56,7 +59,7 @@ module uart_top (
         .wr_data(rx_data_from_uart),       // Data from UART Rx
         .full(),                           // Not used (UART can overwrite)
         .wr_count(),                       // Not used
-        .rd_en(rx_read_en),                // Read from external interface
+        .rd_en(rx_read_en_internal),       // Read from loopback or external interface
         .rd_data(rx_data_out),             // Output data
         .empty(rx_fifo_empty),
         .rd_count(rx_fifo_count)
@@ -72,6 +75,26 @@ module uart_top (
         .rx_ready(rx_ready_from_uart)
     );
 
+    // ========== LOOPBACK CONTROL ==========
+    wire [7:0] tx_data_loopback;
+    wire tx_write_en_loopback;
+    wire rx_read_en_internal;
+    
+    uart_loopback loopback_ctrl (
+        .clk(clk_50m),
+        .reset(reset_n),
+        .loopback_en(loopback_en),
+        .rx_data(rx_data_out),
+        .rx_valid(rx_valid),
+        .rx_read_en(rx_read_en_internal),
+        .tx_data(tx_data_loopback),
+        .tx_write_en(tx_write_en_loopback),
+        .tx_ready(tx_ready),
+        .ext_tx_data(tx_data_in),
+        .ext_tx_write_en(tx_write_en),
+        .ext_rx_read_en(rx_read_en)
+    );
+
     // ========== TX FIFO ==========
     wire [7:0] tx_data_from_fifo;
     wire tx_fifo_empty;
@@ -83,8 +106,8 @@ module uart_top (
     ) tx_fifo (
         .clk(clk_50m),
         .reset(reset_n),
-        .wr_en(tx_write_en),               // Write from external interface
-        .wr_data(tx_data_in),              // Data to transmit
+        .wr_en(tx_write_en_loopback),      // Write from loopback or external interface
+        .wr_data(tx_data_loopback),        // Data to transmit
         .full(tx_fifo_full),
         .wr_count(tx_fifo_count),
         .rd_en(tx_start),                  // Read when UART starts transmission

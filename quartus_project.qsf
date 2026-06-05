@@ -28,6 +28,7 @@ set_location_assignment PIN_J16 -to clk_50m
 set_location_assignment PIN_H13 -to rx
 set_location_assignment PIN_F15 -to tx
 set_location_assignment PIN_E16 -to reset_n
+set_location_assignment PIN_D16 -to loopback_en
 
 # Voltage standards
 set_instance_assignment -name IO_STANDARD "LVCMOS33" -to clk_50m

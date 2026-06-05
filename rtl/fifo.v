@@ -57,15 +57,16 @@ module fifo #(
     always @(posedge clk or negedge reset) begin
         if (!reset) begin
             rd_ptr <= 0;
-            rd_data <= 0;
         end
         else begin
             if (rd_en && !empty) begin
                 rd_ptr <= rd_ptr + 1;
-                rd_data <= memory[rd_ptr];
             end
         end
     end
+    
+    // Read data is available combinationally
+    assign rd_data = memory[rd_ptr];
     
     // Count logic (tracks number of items in FIFO)
     always @(posedge clk or negedge reset) begin
