@@ -1,0 +1,43 @@
+# Quartus II project files and artifacts
+*.qpf
+*.qsf
+quartus_project/
+db/
+incremental_db/
+output_files/
+simulation/
+
+# Generated files
+*.sof
+*.pof
+*.rbf
+*.asm
+*.map
+*.fit
+*.sta
+*.rpt
+*.eqn
+
+# Simulation files
+*.vcd
+*.wdb
+*.vcd.gz
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Build artifacts
+*.o
+*.a
+*.so
+*.pyc
+__pycache__/
+
+# OS files
+Thumbs.db
+.DS_Store
